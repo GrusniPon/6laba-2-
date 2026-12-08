@@ -1,0 +1,99 @@
+﻿<Window x:Class="_6laba_2_.MainWindow"
+        xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
+        xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
+        xmlns:local="clr-namespace:_6laba_2_"
+        mc:Ignorable="d"
+        Title="Гаражка" Height="450" Width="800" ResizeMode="NoResize"
+        OpacityMask="#FF840F0F">
+    <Window.Resources>
+        <Style x:Key="Panel" TargetType="StackPanel">
+            <Setter Property="Width" Value="800"/>
+            <Setter Property="Height" Value="50"/>
+            <Setter Property="VerticalAlignment" Value="Top"/>
+            <Setter Property="Background">
+                <Setter.Value>
+                    <LinearGradientBrush EndPoint="0.5,1" StartPoint="1.5,0">
+                        <GradientStop Color="#FF00E07E" Offset="1"/>
+                        <GradientStop Color="#FF005A0E" Offset="1"/>
+                    </LinearGradientBrush>
+                </Setter.Value>
+            </Setter>
+        </Style>
+        
+        <Style x:Key="RichTextBoxStyle" TargetType="RichTextBox">
+            <Setter Property="Width" Value="550"/>
+            <Setter Property="Height" Value="360"/>
+            <Setter Property="VerticalAlignment" Value="Bottom"/>
+            <Setter Property="HorizontalAlignment" Value="Right"/>
+            <Setter Property="BorderBrush" Value="Black"/>
+            <Setter Property="BorderThickness" Value="0.5"/>
+            <Setter Property="IsReadOnly" Value="True"/>
+            <Setter Property="FontSize" Value="14"/>
+            <Setter Property="FontFamily" Value="Segoe Print"/>
+            <Setter Property="Foreground" Value="Black"/>
+
+        </Style>
+        
+        <Style x:Key="ButtonStyle" TargetType="Button">
+            <Setter Property="Width" Value="200"/>
+            <Setter Property="Height" Value="50"/>
+            <Setter Property="VerticalAlignment" Value="Bottom"/>
+            <Setter Property="HorizontalAlignment" Value="Left"/>
+            <Setter Property="Margin" Value="10,10,10,10"/>
+            <Setter Property="Background" Value="#FF3F8A66"/>
+            <Setter Property="Foreground" Value="White"/>
+            <Setter Property="FontSize" Value="10"/>
+            <Setter Property="FontFamily" Value="Segoe Print"/>
+        </Style>
+        <SolidColorBrush x:Key="Button.MouseOver.Background" Color="#7F4B9657"/>
+        <SolidColorBrush x:Key="Button.MouseOver.Border" Color="#FF3CB189"/>
+        <SolidColorBrush x:Key="Button.Pressed.Background" Color="#FFC4F6D7"/>
+        <SolidColorBrush x:Key="Button.Pressed.Border" Color="#FF3CB189"/>
+        <SolidColorBrush x:Key="Button.Disabled.Background" Color="#FFF4F4F4"/>
+        <SolidColorBrush x:Key="Button.Disabled.Border" Color="#00ADB2B5"/>
+        <SolidColorBrush x:Key="Button.Disabled.Foreground" Color="#00838383"/>
+        <ControlTemplate x:Key="ButtonTemplate1" TargetType="{x:Type ButtonBase}">
+            <Border x:Name="border" Background="{TemplateBinding Background}" BorderBrush="{TemplateBinding BorderBrush}" BorderThickness="{TemplateBinding BorderThickness}" SnapsToDevicePixels="true">
+                <ContentPresenter x:Name="contentPresenter" Focusable="False" HorizontalAlignment="{TemplateBinding HorizontalContentAlignment}" Margin="{TemplateBinding Padding}" RecognizesAccessKey="True" SnapsToDevicePixels="{TemplateBinding SnapsToDevicePixels}" VerticalAlignment="{TemplateBinding VerticalContentAlignment}"/>
+            </Border>
+            <ControlTemplate.Triggers>
+                <Trigger Property="Button.IsDefaulted" Value="true">
+                    <Setter Property="BorderBrush" TargetName="border" Value="{DynamicResource {x:Static SystemColors.HighlightBrushKey}}"/>
+                </Trigger>
+                <Trigger Property="IsMouseOver" Value="true">
+                    <Setter Property="Background" TargetName="border" Value="{StaticResource Button.MouseOver.Background}"/>
+                    <Setter Property="BorderBrush" TargetName="border" Value="{StaticResource Button.MouseOver.Border}"/>
+                </Trigger>
+                <Trigger Property="IsPressed" Value="true">
+                    <Setter Property="Background" TargetName="border" Value="{StaticResource Button.Pressed.Background}"/>
+                    <Setter Property="BorderBrush" TargetName="border" Value="{StaticResource Button.Pressed.Border}"/>
+                </Trigger>
+                <Trigger Property="IsEnabled" Value="false">
+                    <Setter Property="Background" TargetName="border" Value="{StaticResource Button.Disabled.Background}"/>
+                    <Setter Property="BorderBrush" TargetName="border" Value="{StaticResource Button.Disabled.Border}"/>
+                    <Setter Property="TextElement.Foreground" TargetName="contentPresenter" Value="{StaticResource Button.Disabled.Foreground}"/>
+                </Trigger>
+            </ControlTemplate.Triggers>
+        </ControlTemplate>
+    </Window.Resources>
+    <Grid>
+        <StackPanel Style="{StaticResource Panel}" RenderTransformOrigin="0.499,0.545">
+            <StackPanel.Background>
+                <LinearGradientBrush EndPoint="0.5,1" StartPoint="1.5,0">
+                    <GradientStop Color="#FF00E07E" Offset="0"/>
+                    <GradientStop Color="#FF005A0E" Offset="1"/>
+                </LinearGradientBrush>
+            </StackPanel.Background>
+        </StackPanel>
+        <RichTextBox x:Name="richTextBox" Style="{StaticResource RichTextBoxStyle}"/>
+        <StackPanel>
+            <Button Template="{DynamicResource ButtonTemplate1}" Content="Вывести автопарк" x:Name="OutBtn" Style="{StaticResource ButtonStyle}" Margin="10,75,10,10" Click="OutBtn_Click"/>
+            <Button Template="{DynamicResource ButtonTemplate1}" Content="Самое дорогое авто" x:Name="RichUserBtn" Style="{StaticResource ButtonStyle}" Click="RichUserBtn_Click"/>
+            <Button Template="{DynamicResource ButtonTemplate1}" Content="Самый богатый автомобилист" x:Name="OutCarBtn" Style="{StaticResource ButtonStyle}" Click="OutCarBtn_Click"/>
+        </StackPanel>
+        
+    </Grid>
+</Window>
+    
